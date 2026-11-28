@@ -1,0 +1,85 @@
+{{define "project_cards"}}
+{{if .ProjectNotice}}
+<div class="col-span-full flex flex-wrap items-center justify-between gap-2 rounded border border-outline-variant bg-surface-container px-4 py-2.5">
+  <p class="inline-flex items-center gap-2 font-mono text-mono-sm uppercase text-on-surface-variant">
+    <span class="h-2 w-2 rounded {{if eq .ProjectNotice "Live from GitHub"}}bg-success{{else}}bg-accent{{end}}" aria-hidden="true"></span>
+    {{.ProjectNotice}}
+  </p>
+  <span class="font-mono text-mono-sm text-on-surface-variant">{{len .Projects}} repos</span>
+</div>
+{{end}}
+
+{{if .Projects}}
+{{range .Projects}}
+<article class="bg-card border border-card-border rounded-card p-6 shadow-sm hover:border-card-accent/50 hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md h-full">
+  <div class="flex flex-col gap-gutter-md">
+    <header class="flex items-start justify-between gap-gutter-sm">
+      <div class="flex flex-col gap-gutter-xs">
+        <p class="font-mono text-mono-sm text-card-accent">GitHub Repository</p>
+        <h3 class="font-headline text-title-lg text-on-card">
+          <a href="{{.URL}}" target="_blank" rel="noopener noreferrer" class="hover:text-card-accent transition-colors">{{.Name}}</a>
+        </h3>
+      </div>
+      <span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-card-subtle border border-card-border px-2.5 py-1 font-mono text-mono-sm text-on-card-variant">
+        <span class="material-symbols-outlined text-sm text-amber-500" aria-hidden="true">star</span>
+        {{.Stars}}
+      </span>
+    </header>
+
+    <p class="font-body text-body-md text-on-card-variant line-clamp-3">
+      {{.Description}}
+    </p>
+
+    {{if .Topics}}
+    <div class="flex flex-wrap gap-gutter-sm">
+      {{range .Topics}}
+      <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">{{.}}</span>
+      {{end}}
+    </div>
+    {{end}}
+  </div>
+
+  <footer class="pt-4 border-t border-card-border flex flex-col gap-3">
+    {{if .Languages}}
+    <div>
+      <div class="flex h-2 w-full overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Language distribution">
+        {{range .Languages}}
+        <div class="h-full" style="width: {{printf "%.1f" .Percentage}}%; background-color: {{.Color}};" title="{{.Name}} {{printf "%.1f" .Percentage}}%"></div>
+        {{end}}
+      </div>
+      <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-on-card-variant font-mono">
+        {{range .Languages}}
+        <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full" style="background-color: {{.Color}};" aria-hidden="true"></span>{{.Name}} {{printf "%.1f" .Percentage}}%</span>
+        {{end}}
+      </div>
+    </div>
+    {{else}}
+    <p class="font-mono text-mono-sm text-on-card-variant">Language data unavailable</p>
+    {{end}}
+
+    <div class="flex items-center justify-between">
+      <a href="{{.URL}}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-card-accent hover:underline">
+        <span>View Repository</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
+      {{if .HomepageURL}}
+      <a href="{{.HomepageURL}}" target="_blank" rel="noopener noreferrer" aria-label="Live Demo" class="inline-flex items-center gap-1 font-label text-label-md text-on-card-variant hover:text-card-accent">
+        <span>Demo</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+      </a>
+      {{end}}
+    </div>
+  </footer>
+</article>
+{{end}}
+{{else}}
+<div class="col-span-full bg-card border border-dashed border-card-border rounded-card p-10 text-center">
+  <p class="font-headline text-title-lg text-on-card">No repositories in this track yet.</p>
+  <p class="mx-auto mt-2 max-w-md font-body text-body-md text-on-card-variant">Try another filter or browse the full GitHub profile for the latest work.</p>
+  <a href="https://github.com/Mozrix" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-secondary-container transition-colors">
+    <span>Open GitHub</span>
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+  </a>
+</div>
+{{end}}
+{{end}}

@@ -1,0 +1,1392 @@
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhammad Noval Rafief — Software &amp; Data Engineer</title>
+  <meta name="description" content="S1 Information Systems student at Universitas Lampung (FMIPA) focused on building resilient backend systems, spatial WebGIS decision support tools, and scalable data pipelines using Go, Python, Java, Kotlin, and PostgreSQL/PostGIS.">
+  <meta name="theme-color" content="#004D98">
+  <meta property="og:title" content="Muhammad Noval Rafief — Software &amp; Data Engineer">
+  <meta property="og:description" content="S1 Information Systems student at Universitas Lampung (FMIPA) focused on building resilient backend systems, spatial WebGIS decision support tools, and scalable data pipelines using Go, Python, Java, Kotlin, and PostgreSQL/PostGIS.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23004D98'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#004D98',
+              dark: '#003B75',
+              soft: '#EAF2FB'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'ui-sans-serif', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          },
+          boxShadow: {
+            soft: '0 24px 70px -40px rgba(15, 23, 42, 0.45)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .hero-grid {
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(0, 77, 152, 0.13), transparent 38%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.13) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+      background-size: auto, 56px 56px, 56px 56px;
+      mask-image: linear-gradient(to bottom, black, transparent 92%);
+      -webkit-mask-image: linear-gradient(to bottom, black, transparent 92%);
+    }
+    .project-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      border: 1px solid #E2E8F0;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #475569;
+      padding: 0.5rem 1rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.25rem;
+      transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .project-tab:hover {
+      border-color: #004D98;
+      color: #004D98;
+    }
+    .project-tab[aria-selected="true"] {
+      border-color: #004D98;
+      background: #004D98;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -16px rgba(0, 77, 152, 0.9);
+    }
+    #cv-cta.cv-elevated {
+      border-radius: 9999px;
+      transform: scale(1.05);
+      box-shadow: 0 18px 40px -18px rgba(0, 77, 152, 0.75), 0 0 0 2px rgba(0, 77, 152, 0.2);
+    }
+    .htmx-indicator {
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+    .htmx-request .htmx-indicator,
+    .htmx-request.htmx-indicator {
+      opacity: 1;
+    }
+    #contact-feedback:not(:empty) {
+      scroll-margin-top: 6rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+</head>
+<body class="bg-white font-sans text-slate-600 antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Skip to content</a>
+
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div class="flex min-w-0 items-center gap-3">
+        <a href="/" class="hidden items-center gap-1.5 font-display text-lg font-extrabold tracking-tight text-slate-900 sm:inline-flex" aria-label="Mozrix home">
+          Mozrix<span class="text-brand">.</span>
+        </a>
+        <a id="cv-cta" href="/cv/download" class="inline-flex items-center gap-2 rounded-lg bg-[#004D98] px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-[#003B75] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <span>Unduh CV</span>
+        </a>
+      </div>
+
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <a href="#about-me" class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">About Me</a>
+        <a href="#education" class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Education</a>
+        <a href="#experience" class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Experience</a>
+        <a href="#project" class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Project</a>
+        <a href="#skills" class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Skills</a>
+        <a href="#send-mail" class="ml-2 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+          Send Mail
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"/>
+          </svg>
+        </a>
+      </nav>
+
+      <button id="mobile-menu-toggle" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-brand hover:text-brand lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation">
+        <svg data-menu-icon="closed" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg data-menu-icon="open" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 pb-4 pt-2 lg:hidden">
+      <nav class="mx-auto grid max-w-6xl gap-1" aria-label="Mobile">
+        <a href="#about-me" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">About Me</a>
+        <a href="#education" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Education</a>
+        <a href="#experience" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Experience</a>
+        <a href="#project" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Project</a>
+        <a href="#skills" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Skills</a>
+        <a href="#send-mail" class="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white">Send Mail</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    
+<section id="about-me" class="relative scroll-mt-24 overflow-hidden border-b border-slate-200 bg-white">
+  <div class="pointer-events-none absolute inset-0 hero-grid" aria-hidden="true"></div>
+  <div class="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 lg:px-8 lg:py-24">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-700">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+        </span>
+        Open to Software &amp; Data Engineering Opportunities
+      </p>
+
+      <p class="mt-7 font-mono text-[11px] uppercase tracking-[0.22em] text-brand">
+        Muhammad Noval Rafief · Software &amp; Data Engineer
+      </p>
+      <h1 class="mt-4 max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+        Resilient backends.<br>
+        <span class="text-brand">Spatial intelligence.</span><br>
+        Clean data.
+      </h1>
+      <p class="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
+        S1 Information Systems student at Universitas Lampung (FMIPA) focused on building resilient backend systems, spatial WebGIS decision support tools, and scalable data pipelines using Go, Python, Java, Kotlin, and PostgreSQL/PostGIS.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="https://github.com/Mozrix" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.32 9.32 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+          </svg>
+          GitHub
+        </a>
+        <a href="/cv/download" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-brand hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          Download CV
+        </a>
+        <a href="#send-mail" class="inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:text-brand">
+          Let's talk
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"/>
+          </svg>
+        </a>
+      </div>
+
+      <dl class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-200 pt-6">
+        <div>
+          <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">Focus</dt>
+          <dd class="mt-1.5 text-sm font-semibold text-slate-800">Backend &amp; Data</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">Base</dt>
+          <dd class="mt-1.5 text-sm font-semibold text-slate-800">Bandar Lampung, Indonesia</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">Stack</dt>
+          <dd class="mt-1.5 text-sm font-semibold text-slate-800">Go · Python · PostGIS</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="relative">
+      <div class="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-brand/10 via-blue-50 to-transparent blur-2xl" aria-hidden="true"></div>
+      <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft">
+        <div class="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/80 px-5 py-3">
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">system.profile</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-200">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+            online
+          </span>
+        </div>
+        <div class="space-y-4 p-5 sm:p-6">
+          
+          <div class="border-b border-slate-100 pb-3 last:border-b-0 last:pb-0">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">Core Stack</p>
+            <p class="mt-1 font-mono text-sm font-medium leading-6 text-slate-800">Go 1.23&#43; · Python · PostgreSQL/PostGIS</p>
+          </div>
+          
+          <div class="border-b border-slate-100 pb-3 last:border-b-0 last:pb-0">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">Architecture</p>
+            <p class="mt-1 font-mono text-sm font-medium leading-6 text-slate-800">Clean SOLID · Single-Binary · HTMX</p>
+          </div>
+          
+          <div class="border-b border-slate-100 pb-3 last:border-b-0 last:pb-0">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">Spatial GIS</p>
+            <p class="mt-1 font-mono text-sm font-medium leading-6 text-slate-800">QGIS · Leaflet · DEMNAS · CHIRPS</p>
+          </div>
+          
+          <div class="border-b border-slate-100 pb-3 last:border-b-0 last:pb-0">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">Security &amp; Ops</p>
+            <p class="mt-1 font-mono text-sm font-medium leading-6 text-slate-800">Docker · Linux VPS · Cloudflare WAF · PKI</p>
+          </div>
+          
+          <div class="rounded-lg bg-slate-900 p-4 font-mono text-[11px] leading-5 text-slate-300 shadow-inner">
+            <p><span class="text-emerald-400">$</span> go build ./cmd/web</p>
+            <p class="text-slate-500">→ single binary · embedded assets</p>
+            <p class="mt-1"><span class="text-emerald-400">$</span> curl /projects</p>
+            <p class="text-slate-500">→ github graphql · rw-cache · fallback</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="scroll-mt-24 border-b border-slate-200 bg-slate-50">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div class="max-w-2xl">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand">01 — Education</p>
+      <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Academic foundation</h2>
+      <p class="mt-4 text-base leading-7 text-slate-600">Formal information systems training grounded in software engineering, data analysis, spatial systems, and network security.</p>
+    </div>
+
+    
+    <div class="mt-10 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+      <div class="flex flex-col gap-5 p-6 sm:flex-row sm:items-start sm:justify-between sm:p-8">
+        <div class="flex gap-4">
+          <div class="hidden h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand/5 text-brand sm:flex">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m3 9 9-5 9 5-9 5-9-5Z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V16c0 1.1 2.24 2 5 2s5-.9 5-2v-4.5M21 9v6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display text-xl font-bold tracking-tight text-slate-900">S1 Sistem Informasi</h3>
+              <span class="rounded-full bg-emerald-50 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-200">In progress</span>
+            </div>
+            <p class="mt-1.5 text-sm font-semibold text-brand">Universitas Lampung (FMIPA)</p>
+            <p class="mt-1 font-mono text-[11px] text-slate-500">Bandar Lampung, Indonesia</p>
+          </div>
+        </div>
+        <span class="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-[11px] text-slate-600">
+          <svg class="h-3.5 w-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/>
+          </svg>
+          2024 – Present
+        </span>
+      </div>
+      <div class="border-t border-slate-200 bg-white px-6 py-5 sm:px-8">
+        <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">Relevant coursework</p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          
+          <li class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[11px] text-slate-600">Analisis &amp; Perancangan Sistem Informasi (APSI)</li>
+          
+          <li class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[11px] text-slate-600">Rekayasa Perangkat Lunak (RPL)</li>
+          
+          <li class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[11px] text-slate-600">Pemrograman Berorientasi Objek (PBO)</li>
+          
+          <li class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[11px] text-slate-600">Cloud Computing</li>
+          
+          <li class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[11px] text-slate-600">Data Mining</li>
+          
+          <li class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[11px] text-slate-600">Visualisasi Data</li>
+          
+          <li class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[11px] text-slate-600">Sistem Informasi Geografis (SIG)</li>
+          
+          <li class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[11px] text-slate-600">Keamanan Jaringan</li>
+          
+        </ul>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<section id="experience" class="scroll-mt-24 border-b border-slate-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div class="max-w-2xl">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand">02 — Experience</p>
+      <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Engineering initiatives</h2>
+      <p class="mt-4 text-base leading-7 text-slate-600">Featured builds across tourism platforms, spatial decision support, backend inventory systems, and mobile clients.</p>
+    </div>
+
+    <ol class="relative mt-12 space-y-8 border-l-2 border-brand/15 pl-6 sm:pl-10">
+      
+      <li class="relative">
+        <span class="absolute -left-[1.9rem] top-7 h-3.5 w-3.5 rounded-full border-4 border-white bg-brand ring-2 ring-brand/20 sm:-left-[2.9rem]" aria-hidden="true"></span>
+        <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand/30 hover:shadow-md sm:p-7">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="rounded-full bg-brand/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand">2026</span>
+            <span class="h-1 w-1 rounded-full bg-slate-300" aria-hidden="true"></span>
+            <span class="font-mono text-[11px] text-slate-500">PHYGO Tourism Platform</span>
+          </div>
+          <h3 class="mt-3 font-display text-xl font-bold tracking-tight text-slate-900">Lead Full-Stack Developer</h3>
+          <p class="mt-1 text-sm font-semibold text-brand">PHYGO Tourism Platform</p>
+          <p class="mt-4 text-sm leading-7 text-slate-600">Architected a multi-role (admin, public, tenant, venue) nature exploration &amp; integrated ticketing platform using Go (gotx), HTMX, templ, and OpenStreetMap/QGIS spatial sub-point mapping.</p>
+
+          <ul class="mt-4 space-y-2.5">
+            
+            <li class="flex gap-2.5 text-sm leading-6 text-slate-600">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
+              </svg>
+              <span>Designed multi-tenant RBAC workflows across admin, public visitor, tenant, and venue roles.</span>
+            </li>
+            
+            <li class="flex gap-2.5 text-sm leading-6 text-slate-600">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
+              </svg>
+              <span>Built hypermedia-driven UI interactions with Go templ and HTMX for low-latency booking and exploration.</span>
+            </li>
+            
+            <li class="flex gap-2.5 text-sm leading-6 text-slate-600">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
+              </svg>
+              <span>Integrated OpenStreetMap and QGIS spatial sub-point mapping for trailhead and attraction discovery.</span>
+            </li>
+            
+          </ul>
+
+          <ul class="mt-5 flex flex-wrap gap-2">
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">Go (gotx)</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">HTMX</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">templ</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">OpenStreetMap</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">QGIS</li>
+            
+          </ul>
+        </div>
+      </li>
+      
+      <li class="relative">
+        <span class="absolute -left-[1.9rem] top-7 h-3.5 w-3.5 rounded-full border-4 border-white bg-brand ring-2 ring-brand/20 sm:-left-[2.9rem]" aria-hidden="true"></span>
+        <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand/30 hover:shadow-md sm:p-7">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="rounded-full bg-brand/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand">2026</span>
+            <span class="h-1 w-1 rounded-full bg-slate-300" aria-hidden="true"></span>
+            <span class="font-mono text-[11px] text-slate-500">Highland Cocoa Suitability DSS</span>
+          </div>
+          <h3 class="mt-3 font-display text-xl font-bold tracking-tight text-slate-900">Spatial Data &amp; WebGIS Researcher</h3>
+          <p class="mt-1 text-sm font-semibold text-brand">Highland Cocoa Suitability DSS</p>
+          <p class="mt-4 text-sm leading-7 text-slate-600">Engineered a dynamic WebGIS Decision Support System across 15 districts in Kabupaten Lampung Barat processing DEMNAS elevation/slope rasters and CHIRPS/NASA POWER precipitation datasets.</p>
+
+          <ul class="mt-4 space-y-2.5">
+            
+            <li class="flex gap-2.5 text-sm leading-6 text-slate-600">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
+              </svg>
+              <span>Automated terrain and agro-climatic raster processing pipelines from DEMNAS elevation/slope and CHIRPS/NASA POWER precipitation series.</span>
+            </li>
+            
+            <li class="flex gap-2.5 text-sm leading-6 text-slate-600">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
+              </svg>
+              <span>Modeled multi-criteria land suitability scoring across 15 administrative districts in Kabupaten Lampung Barat.</span>
+            </li>
+            
+            <li class="flex gap-2.5 text-sm leading-6 text-slate-600">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
+              </svg>
+              <span>Delivered an interactive WebGIS dashboard enabling spatial filtering and district-level suitability inspection.</span>
+            </li>
+            
+          </ul>
+
+          <ul class="mt-5 flex flex-wrap gap-2">
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">Python</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">PostGIS</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">Leaflet</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">DEMNAS</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">CHIRPS</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">NASA POWER</li>
+            
+          </ul>
+        </div>
+      </li>
+      
+      <li class="relative">
+        <span class="absolute -left-[1.9rem] top-7 h-3.5 w-3.5 rounded-full border-4 border-white bg-brand ring-2 ring-brand/20 sm:-left-[2.9rem]" aria-hidden="true"></span>
+        <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand/30 hover:shadow-md sm:p-7">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="rounded-full bg-brand/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand">2026</span>
+            <span class="h-1 w-1 rounded-full bg-slate-300" aria-hidden="true"></span>
+            <span class="font-mono text-[11px] text-slate-500">JELAJAH.IND &amp; Fooder</span>
+          </div>
+          <h3 class="mt-3 font-display text-xl font-bold tracking-tight text-slate-900">Backend &amp; Mobile Engineer</h3>
+          <p class="mt-1 text-sm font-semibold text-brand">JELAJAH.IND &amp; Fooder</p>
+          <p class="mt-4 text-sm leading-7 text-slate-600">Built concurrency-safe inventory deduction systems (HistoriStok) in Laravel/PostgreSQL and cross-platform Android Jetpack Compose &#43; Golang REST services with Bcrypt authentication.</p>
+
+          <ul class="mt-4 space-y-2.5">
+            
+            <li class="flex gap-2.5 text-sm leading-6 text-slate-600">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
+              </svg>
+              <span>Implemented transactional, concurrency-safe inventory deduction and audit ledger (HistoriStok) in Laravel and PostgreSQL.</span>
+            </li>
+            
+            <li class="flex gap-2.5 text-sm leading-6 text-slate-600">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
+              </svg>
+              <span>Engineered Golang REST API microservices with Bcrypt password hashing and token-secured endpoints.</span>
+            </li>
+            
+            <li class="flex gap-2.5 text-sm leading-6 text-slate-600">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
+              </svg>
+              <span>Developed modern Android client interfaces using Kotlin and Jetpack Compose connected to Go backend services.</span>
+            </li>
+            
+          </ul>
+
+          <ul class="mt-5 flex flex-wrap gap-2">
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">Go</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">Laravel</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">PostgreSQL</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">Jetpack Compose</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">Kotlin</li>
+            
+            <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">Bcrypt</li>
+            
+          </ul>
+        </div>
+      </li>
+      
+    </ol>
+  </div>
+</section>
+
+<section id="project" class="scroll-mt-24 border-b border-slate-200 bg-slate-50">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand">03 — Project</p>
+        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Selected repositories</h2>
+        <p class="mt-4 text-base leading-7 text-slate-600">Live from GitHub GraphQL, cached in memory, and backed by embedded fallback data when the API is unavailable.</p>
+      </div>
+      <p class="font-mono text-[11px] text-slate-400">GET /projects?tag={filter}</p>
+    </div>
+
+    <div id="project-tabs" class="mt-8 flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects">
+      
+      <a href="/projects?tag=all" data-project-tab data-tag="all" role="tab" aria-selected="true" aria-controls="project-grid" hx-get="/projects?tag=all" hx-target="#project-grid" hx-swap="innerHTML" hx-sync="#project-tabs:replace" hx-indicator="#project-loading" class="project-tab">All</a>
+      
+      <a href="/projects?tag=go" data-project-tab data-tag="go" role="tab" aria-selected="false" aria-controls="project-grid" hx-get="/projects?tag=go" hx-target="#project-grid" hx-swap="innerHTML" hx-sync="#project-tabs:replace" hx-indicator="#project-loading" class="project-tab">Go</a>
+      
+      <a href="/projects?tag=python" data-project-tab data-tag="python" role="tab" aria-selected="false" aria-controls="project-grid" hx-get="/projects?tag=python" hx-target="#project-grid" hx-swap="innerHTML" hx-sync="#project-tabs:replace" hx-indicator="#project-loading" class="project-tab">Python</a>
+      
+      <a href="/projects?tag=web" data-project-tab data-tag="web" role="tab" aria-selected="false" aria-controls="project-grid" hx-get="/projects?tag=web" hx-target="#project-grid" hx-swap="innerHTML" hx-sync="#project-tabs:replace" hx-indicator="#project-loading" class="project-tab">Web</a>
+      
+      <a href="/projects?tag=gis" data-project-tab data-tag="gis" role="tab" aria-selected="false" aria-controls="project-grid" hx-get="/projects?tag=gis" hx-target="#project-grid" hx-swap="innerHTML" hx-sync="#project-tabs:replace" hx-indicator="#project-loading" class="project-tab">GIS</a>
+      
+      <span id="project-loading" class="htmx-indicator ml-2 inline-flex items-center gap-2 font-mono text-[11px] text-slate-500">
+        <svg class="h-3.5 w-3.5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4Z"></path>
+        </svg>
+        syncing
+      </span>
+    </div>
+
+    <div id="project-grid" class="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3" aria-live="polite">
+      
+
+<div class="col-span-full flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5">
+  <p class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+    <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+    Offline fallback data
+  </p>
+  <span class="font-mono text-[10px] text-slate-400">6 repos</span>
+</div>
+
+
+
+
+<article class="group flex flex-col rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg">
+  <div class="flex items-start justify-between gap-3">
+    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/5 text-brand">
+      <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>
+      </svg>
+    </div>
+    <span class="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-1 font-mono text-[10px] text-slate-500">
+      <svg class="h-3 w-3 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+      </svg>
+      14
+    </span>
+  </div>
+
+  <h3 class="mt-4 font-display text-lg font-bold tracking-tight text-slate-900">
+    <a href="https://github.com/Mozrix/phygo-tourism-platform" target="_blank" rel="noreferrer" class="transition hover:text-brand">phygo-tourism-platform</a>
+  </h3>
+  <p class="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">Multi-role nature exploration &amp; integrated ticketing platform using Go (gotx), HTMX, templ, and OpenStreetMap/QGIS spatial sub-point mapping.</p>
+
+  
+  <ul class="mt-3 flex flex-wrap gap-1.5">
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">go</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">htmx</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">templ</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">web</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">gis</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">openstreetmap</li>
+    
+  </ul>
+  
+
+  <div class="mt-auto pt-5">
+    
+    <div class="flex h-2 w-full overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Language distribution">
+      
+      <span class="h-full" style="width: 68.4%; background-color: #00ADD8;" title="Go 68.4%"></span>
+      
+      <span class="h-full" style="width: 21.6%; background-color: #e34c26;" title="HTML 21.6%"></span>
+      
+      <span class="h-full" style="width: 6.2%; background-color: #563d7c;" title="CSS 6.2%"></span>
+      
+      <span class="h-full" style="width: 3.8%; background-color: #f1e05a;" title="JavaScript 3.8%"></span>
+      
+    </div>
+    <ul class="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] text-slate-500">
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #00ADD8;" aria-hidden="true"></span>
+        Go 68.4%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #e34c26;" aria-hidden="true"></span>
+        HTML 21.6%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #563d7c;" aria-hidden="true"></span>
+        CSS 6.2%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #f1e05a;" aria-hidden="true"></span>
+        JavaScript 3.8%
+      </li>
+      
+    </ul>
+    
+  </div>
+
+  <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+    <a href="https://github.com/Mozrix/phygo-tourism-platform" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition hover:text-brand-dark">
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.32 9.32 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+      </svg>
+      Repository
+    </a>
+    
+  </div>
+</article>
+
+<article class="group flex flex-col rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg">
+  <div class="flex items-start justify-between gap-3">
+    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/5 text-brand">
+      <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>
+      </svg>
+    </div>
+    <span class="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-1 font-mono text-[10px] text-slate-500">
+      <svg class="h-3 w-3 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+      </svg>
+      11
+    </span>
+  </div>
+
+  <h3 class="mt-4 font-display text-lg font-bold tracking-tight text-slate-900">
+    <a href="https://github.com/Mozrix/highland-cocoa-suitability-dss" target="_blank" rel="noreferrer" class="transition hover:text-brand">highland-cocoa-suitability-dss</a>
+  </h3>
+  <p class="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">Dynamic WebGIS Decision Support System across 15 districts in Kabupaten Lampung Barat processing DEMNAS elevation/slope rasters and CHIRPS/NASA POWER precipitation datasets.</p>
+
+  
+  <ul class="mt-3 flex flex-wrap gap-1.5">
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">python</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">gis</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">webgis</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">postgis</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">leaflet</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">demnas</li>
+    
+  </ul>
+  
+
+  <div class="mt-auto pt-5">
+    
+    <div class="flex h-2 w-full overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Language distribution">
+      
+      <span class="h-full" style="width: 58.2%; background-color: #3572A5;" title="Python 58.2%"></span>
+      
+      <span class="h-full" style="width: 24.5%; background-color: #f1e05a;" title="JavaScript 24.5%"></span>
+      
+      <span class="h-full" style="width: 11.3%; background-color: #e34c26;" title="HTML 11.3%"></span>
+      
+      <span class="h-full" style="width: 6.0%; background-color: #336790;" title="PLpgSQL 6.0%"></span>
+      
+    </div>
+    <ul class="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] text-slate-500">
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #3572A5;" aria-hidden="true"></span>
+        Python 58.2%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #f1e05a;" aria-hidden="true"></span>
+        JavaScript 24.5%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #e34c26;" aria-hidden="true"></span>
+        HTML 11.3%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #336790;" aria-hidden="true"></span>
+        PLpgSQL 6.0%
+      </li>
+      
+    </ul>
+    
+  </div>
+
+  <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+    <a href="https://github.com/Mozrix/highland-cocoa-suitability-dss" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition hover:text-brand-dark">
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.32 9.32 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+      </svg>
+      Repository
+    </a>
+    
+  </div>
+</article>
+
+<article class="group flex flex-col rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg">
+  <div class="flex items-start justify-between gap-3">
+    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/5 text-brand">
+      <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>
+      </svg>
+    </div>
+    <span class="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-1 font-mono text-[10px] text-slate-500">
+      <svg class="h-3 w-3 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+      </svg>
+      9
+    </span>
+  </div>
+
+  <h3 class="mt-4 font-display text-lg font-bold tracking-tight text-slate-900">
+    <a href="https://github.com/Mozrix/fooder-go-backend" target="_blank" rel="noreferrer" class="transition hover:text-brand">fooder-go-backend</a>
+  </h3>
+  <p class="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">Golang REST service with Bcrypt authentication and clean layered architecture powering the Fooder Android Jetpack Compose application.</p>
+
+  
+  <ul class="mt-3 flex flex-wrap gap-1.5">
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">go</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">rest-api</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">postgresql</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">kotlin</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">backend</li>
+    
+  </ul>
+  
+
+  <div class="mt-auto pt-5">
+    
+    <div class="flex h-2 w-full overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Language distribution">
+      
+      <span class="h-full" style="width: 84.5%; background-color: #00ADD8;" title="Go 84.5%"></span>
+      
+      <span class="h-full" style="width: 11.0%; background-color: #e38c00;" title="SQL 11.0%"></span>
+      
+      <span class="h-full" style="width: 4.5%; background-color: #384d54;" title="Dockerfile 4.5%"></span>
+      
+    </div>
+    <ul class="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] text-slate-500">
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #00ADD8;" aria-hidden="true"></span>
+        Go 84.5%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #e38c00;" aria-hidden="true"></span>
+        SQL 11.0%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #384d54;" aria-hidden="true"></span>
+        Dockerfile 4.5%
+      </li>
+      
+    </ul>
+    
+  </div>
+
+  <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+    <a href="https://github.com/Mozrix/fooder-go-backend" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition hover:text-brand-dark">
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.32 9.32 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+      </svg>
+      Repository
+    </a>
+    
+  </div>
+</article>
+
+<article class="group flex flex-col rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg">
+  <div class="flex items-start justify-between gap-3">
+    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/5 text-brand">
+      <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>
+      </svg>
+    </div>
+    <span class="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-1 font-mono text-[10px] text-slate-500">
+      <svg class="h-3 w-3 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+      </svg>
+      8
+    </span>
+  </div>
+
+  <h3 class="mt-4 font-display text-lg font-bold tracking-tight text-slate-900">
+    <a href="https://github.com/Mozrix/jelajah-ind-historistok" target="_blank" rel="noreferrer" class="transition hover:text-brand">jelajah-ind-historistok</a>
+  </h3>
+  <p class="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">Tourism &amp; merchant platform featuring concurrency-safe inventory deduction (HistoriStok) in Laravel and PostgreSQL.</p>
+
+  
+  <ul class="mt-3 flex flex-wrap gap-1.5">
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">web</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">laravel</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">postgresql</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">php</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">concurrency</li>
+    
+  </ul>
+  
+
+  <div class="mt-auto pt-5">
+    
+    <div class="flex h-2 w-full overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Language distribution">
+      
+      <span class="h-full" style="width: 64.0%; background-color: #4F5D95;" title="PHP 64.0%"></span>
+      
+      <span class="h-full" style="width: 21.0%; background-color: #f7523f;" title="Blade 21.0%"></span>
+      
+      <span class="h-full" style="width: 10.0%; background-color: #f1e05a;" title="JavaScript 10.0%"></span>
+      
+      <span class="h-full" style="width: 5.0%; background-color: #563d7c;" title="CSS 5.0%"></span>
+      
+    </div>
+    <ul class="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] text-slate-500">
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #4F5D95;" aria-hidden="true"></span>
+        PHP 64.0%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #f7523f;" aria-hidden="true"></span>
+        Blade 21.0%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #f1e05a;" aria-hidden="true"></span>
+        JavaScript 10.0%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #563d7c;" aria-hidden="true"></span>
+        CSS 5.0%
+      </li>
+      
+    </ul>
+    
+  </div>
+
+  <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+    <a href="https://github.com/Mozrix/jelajah-ind-historistok" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition hover:text-brand-dark">
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.32 9.32 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+      </svg>
+      Repository
+    </a>
+    
+  </div>
+</article>
+
+<article class="group flex flex-col rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg">
+  <div class="flex items-start justify-between gap-3">
+    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/5 text-brand">
+      <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>
+      </svg>
+    </div>
+    <span class="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-1 font-mono text-[10px] text-slate-500">
+      <svg class="h-3 w-3 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+      </svg>
+      7
+    </span>
+  </div>
+
+  <h3 class="mt-4 font-display text-lg font-bold tracking-tight text-slate-900">
+    <a href="https://github.com/Mozrix/pyhanko-pki-signer" target="_blank" rel="noreferrer" class="transition hover:text-brand">pyhanko-pki-signer</a>
+  </h3>
+  <p class="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">Document integrity and PKI X.509 digital signature verification pipeline built with Python and pyHanko.</p>
+
+  
+  <ul class="mt-3 flex flex-wrap gap-1.5">
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">python</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">pki</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">security</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">cryptography</li>
+    
+  </ul>
+  
+
+  <div class="mt-auto pt-5">
+    
+    <div class="flex h-2 w-full overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Language distribution">
+      
+      <span class="h-full" style="width: 79.0%; background-color: #3572A5;" title="Python 79.0%"></span>
+      
+      <span class="h-full" style="width: 14.0%; background-color: #e34c26;" title="HTML 14.0%"></span>
+      
+      <span class="h-full" style="width: 7.0%; background-color: #89e051;" title="Shell 7.0%"></span>
+      
+    </div>
+    <ul class="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] text-slate-500">
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #3572A5;" aria-hidden="true"></span>
+        Python 79.0%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #e34c26;" aria-hidden="true"></span>
+        HTML 14.0%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #89e051;" aria-hidden="true"></span>
+        Shell 7.0%
+      </li>
+      
+    </ul>
+    
+  </div>
+
+  <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+    <a href="https://github.com/Mozrix/pyhanko-pki-signer" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition hover:text-brand-dark">
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.32 9.32 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+      </svg>
+      Repository
+    </a>
+    
+  </div>
+</article>
+
+<article class="group flex flex-col rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg">
+  <div class="flex items-start justify-between gap-3">
+    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/5 text-brand">
+      <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>
+      </svg>
+    </div>
+    <span class="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-1 font-mono text-[10px] text-slate-500">
+      <svg class="h-3 w-3 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+      </svg>
+      6
+    </span>
+  </div>
+
+  <h3 class="mt-4 font-display text-lg font-bold tracking-tight text-slate-900">
+    <a href="https://github.com/Mozrix/mozrix-portfolio" target="_blank" rel="noreferrer" class="transition hover:text-brand">mozrix-portfolio</a>
+  </h3>
+  <p class="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">Single-binary personal developer portfolio built with Go standard library net/http, html/template, embed.FS, HTMX v2, and Tailwind CSS.</p>
+
+  
+  <ul class="mt-3 flex flex-wrap gap-1.5">
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">go</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">htmx</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">web</li>
+    
+    <li class="rounded bg-brand/5 px-2 py-0.5 font-mono text-[10px] text-brand">tailwindcss</li>
+    
+  </ul>
+  
+
+  <div class="mt-auto pt-5">
+    
+    <div class="flex h-2 w-full overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Language distribution">
+      
+      <span class="h-full" style="width: 62.0%; background-color: #00ADD8;" title="Go 62.0%"></span>
+      
+      <span class="h-full" style="width: 33.0%; background-color: #e34c26;" title="HTML 33.0%"></span>
+      
+      <span class="h-full" style="width: 5.0%; background-color: #384d54;" title="Dockerfile 5.0%"></span>
+      
+    </div>
+    <ul class="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] text-slate-500">
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #00ADD8;" aria-hidden="true"></span>
+        Go 62.0%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #e34c26;" aria-hidden="true"></span>
+        HTML 33.0%
+      </li>
+      
+      <li class="inline-flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full" style="background-color: #384d54;" aria-hidden="true"></span>
+        Dockerfile 5.0%
+      </li>
+      
+    </ul>
+    
+  </div>
+
+  <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+    <a href="https://github.com/Mozrix/mozrix-portfolio" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition hover:text-brand-dark">
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.32 9.32 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+      </svg>
+      Repository
+    </a>
+    
+  </div>
+</article>
+
+
+
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="scroll-mt-24 border-b border-slate-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div class="max-w-2xl">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand">04 — Skills</p>
+      <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Tools I reach for</h2>
+      <p class="mt-4 text-base leading-7 text-slate-600">A practical toolkit spanning backend engineering, data processing, spatial analysis, and secure infrastructure.</p>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      
+      <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand/30 hover:shadow-md">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand/5 text-brand">
+            
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m8 9-3 3 3 3m8-6 3 3-3 3M13 5l-2 14"/>
+            </svg>
+            
+          </div>
+          <div>
+            <h3 class="font-display text-base font-bold text-slate-900">Languages</h3>
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">7 tools</p>
+          </div>
+        </div>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Go</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Python</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Java</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Kotlin</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">PHP</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">SQL</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">JavaScript</li>
+          
+        </ul>
+      </div>
+      
+      <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand/30 hover:shadow-md">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand/5 text-brand">
+            
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v5H4zM4 13h16v5H4zM8 8.5h.01M8 15.5h.01"/>
+            </svg>
+            
+          </div>
+          <div>
+            <h3 class="font-display text-base font-bold text-slate-900">Backend &amp; Web</h3>
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">6 tools</p>
+          </div>
+        </div>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Go net/http</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">HTMX</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Laravel</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Flask</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">REST &amp; GraphQL APIs</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Tailwind CSS</li>
+          
+        </ul>
+      </div>
+      
+      <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand/30 hover:shadow-md">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand/5 text-brand">
+            
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m9 18-6 3V6l6-3m0 15 6 3m-6-3V3m6 18 6-3V3l-6 3m0 15V6m0 0L9 3"/>
+            </svg>
+            
+          </div>
+          <div>
+            <h3 class="font-display text-base font-bold text-slate-900">Data &amp; Spatial GIS</h3>
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">7 tools</p>
+          </div>
+        </div>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">PostgreSQL/PostGIS</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">MySQL</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Pandas</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">QGIS</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Leaflet</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">DEMNAS</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">CHIRPS</li>
+          
+        </ul>
+      </div>
+      
+      <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand/30 hover:shadow-md">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand/5 text-brand">
+            
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 7v5c0 4.4 3.4 8.4 8 9 4.6-.6 8-4.6 8-9V7l-8-4Zm0 5v4m0 4h.01"/>
+            </svg>
+            
+          </div>
+          <div>
+            <h3 class="font-display text-base font-bold text-slate-900">DevOps &amp; Security</h3>
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">6 tools</p>
+          </div>
+        </div>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Docker</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Linux VPS</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Cloudflare WAF</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">OpenStack (DevStack)</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">PKI/Digital Signatures (pyHanko)</li>
+          
+          <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">Git</li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<section id="send-mail" class="scroll-mt-24 bg-slate-50">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div class="max-w-2xl">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand">05 — Send Mail</p>
+      <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Let's build something reliable.</h2>
+      <p class="mt-4 text-base leading-7 text-slate-600">Open to software engineering, backend, data, and spatial systems conversations. Send a note with the form or use the direct email card.</p>
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="flex flex-col gap-5">
+        <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">Direct email</p>
+          <div class="mt-4 flex items-center gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand/5 text-brand">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <a href="mailto:noval@mozrix.dev" class="block truncate font-display text-lg font-bold tracking-tight text-slate-900 transition hover:text-brand">noval@mozrix.dev</a>
+              <p class="mt-0.5 text-xs text-slate-500">Usually replies within 1–2 days</p>
+            </div>
+          </div>
+          <button type="button" data-copy-email="noval@mozrix.dev" class="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-brand hover:text-brand">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v10H9zM5 15H4V5h10v1"/>
+            </svg>
+            <span data-copy-label>Copy email</span>
+          </button>
+        </div>
+
+        <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">Based in</p>
+          <p class="mt-2 font-display text-lg font-bold tracking-tight text-slate-900">Bandar Lampung, Indonesia</p>
+          <p class="mt-1 text-sm leading-6 text-slate-500">Available for remote, hybrid, and on-site opportunities across Indonesia.</p>
+        </div>
+
+        <div class="rounded-lg bg-brand p-6 text-white shadow-sm">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-blue-200">Availability</p>
+          <p class="mt-2 font-display text-lg font-bold leading-7">Open to Software &amp; Data Engineering Opportunities</p>
+          <a href="https://github.com/Mozrix" target="_blank" rel="noreferrer" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-100 transition hover:text-white">
+            View GitHub profile
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7m0 0H8m9 0v9"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <form id="contact-form" class="relative space-y-5" hx-post="/contact" hx-target="#contact-feedback" hx-swap="outerHTML" hx-disabled-elt="find button" hx-indicator="#contact-spinner" hx-on::after-request="if (event.detail.xhr.status === 200) this.reset()" action="/contact" method="post">
+          <div id="contact-feedback" aria-live="polite"></div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="name" class="mb-1.5 block text-sm font-semibold text-slate-700">Name</label>
+              <input id="name" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Your name" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
+            </div>
+            <div>
+              <label for="email" class="mb-1.5 block text-sm font-semibold text-slate-700">Email</label>
+              <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
+            </div>
+          </div>
+
+          <div>
+            <label for="subject" class="mb-1.5 block text-sm font-semibold text-slate-700">Subject</label>
+            <input id="subject" name="subject" type="text" required maxlength="150" placeholder="Software engineering opportunity" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
+          </div>
+
+          <div>
+            <label for="message" class="mb-1.5 block text-sm font-semibold text-slate-700">Message</label>
+            <textarea id="message" name="message" rows="5" required maxlength="2000" placeholder="Tell me about the team, product, or problem you are working on." class="w-full resize-y rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm leading-6 text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"></textarea>
+          </div>
+
+          <div class="pointer-events-none absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs leading-5 text-slate-500">No spam. Your email is only used to reply.</p>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70">
+              <span>Send message</span>
+              <svg id="contact-spinner" class="htmx-indicator h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4Z"></path>
+              </svg>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v16H4z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4 6 8 6 8-6"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-display text-lg font-extrabold tracking-tight text-slate-900">Mozrix<span class="text-brand">.</span></p>
+          <p class="mt-1 text-sm text-slate-500">Muhammad Noval Rafief — Software &amp; Data Engineer</p>
+          <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">Built with Go · HTMX · Tailwind CSS · Single binary</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-sm">
+          <a href="https://github.com/Mozrix" target="_blank" rel="noreferrer" class="font-medium text-slate-600 transition hover:text-brand">GitHub</a>
+          <a href="/cv/download" class="font-medium text-slate-600 transition hover:text-brand">Unduh CV</a>
+          <a href="#send-mail" class="font-medium text-slate-600 transition hover:text-brand">Send Mail</a>
+          <a href="#main" class="font-mono text-xs text-slate-400 transition hover:text-brand">Back to top ↑</a>
+        </div>
+      </div>
+      <div class="mt-8 flex flex-col gap-2 border-t border-slate-100 pt-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 Muhammad Noval Rafief. All rights reserved.</p>
+        <p class="font-mono">Bandar Lampung, Indonesia</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var cta = document.getElementById('cv-cta');
+      var hero = document.getElementById('about-me');
+      if (!cta || !hero || !('IntersectionObserver' in window)) return;
+      var elevatedClasses = ['shadow-lg', 'ring-2', 'ring-[#004D98]/20', 'scale-105', 'rounded-full', 'cv-elevated'];
+      var observer = new IntersectionObserver(function (entries) {
+        var entry = entries[0];
+        var elevated = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        elevatedClasses.forEach(function (name) {
+          cta.classList.toggle(name, elevated);
+        });
+      }, { threshold: 0 });
+      observer.observe(hero);
+    })();
+
+    (function () {
+      var button = document.getElementById('mobile-menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      if (!button || !menu) return;
+      var closedIcon = button.querySelector('[data-menu-icon="closed"]');
+      var openIcon = button.querySelector('[data-menu-icon="open"]');
+      function setOpen(open) {
+        menu.classList.toggle('hidden', !open);
+        button.setAttribute('aria-expanded', String(open));
+        if (closedIcon) closedIcon.classList.toggle('hidden', open);
+        if (openIcon) openIcon.classList.toggle('hidden', !open);
+      }
+      button.addEventListener('click', function () {
+        setOpen(menu.classList.contains('hidden'));
+      });
+      menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setOpen(false); });
+      });
+    })();
+
+    document.addEventListener('click', function (event) {
+      var tab = event.target.closest('[data-project-tab]');
+      if (!tab) return;
+      document.querySelectorAll('[data-project-tab]').forEach(function (item) {
+        item.setAttribute('aria-selected', item === tab ? 'true' : 'false');
+      });
+    });
+
+    document.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-copy-email]');
+      if (!button) return;
+      var email = button.getAttribute('data-copy-email');
+      var label = button.querySelector('[data-copy-label]');
+      var previous = label ? label.textContent : '';
+      function done() {
+        if (!label) return;
+        label.textContent = 'Copied';
+        setTimeout(function () { label.textContent = previous; }, 1600);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(done).catch(function () {});
+        return;
+      }
+      var area = document.createElement('textarea');
+      area.value = email;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); done(); } catch (error) {}
+      document.body.removeChild(area);
+    });
+
+    document.addEventListener('htmx:beforeSwap', function (event) {
+      var status = event.detail.xhr.status;
+      if ([400, 422, 429, 500, 502, 503].indexOf(status) !== -1) {
+        event.detail.shouldSwap = true;
+        event.detail.isError = false;
+      }
+    });
+  </script>
+</body>
+</html>

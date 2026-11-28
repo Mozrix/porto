@@ -1,0 +1,481 @@
+{{define "content"}}
+      <!-- 1. HERO / ABOUT ME SECTION -->
+      <section id="about" class="bg-surface py-section-sm md:py-14 border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Column: Intro, Bio, Socials & Secondary Download CV -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <span role="status" class="inline-flex items-center gap-gutter-sm px-3 py-1 rounded-full bg-surface-container text-on-primary-container border border-outline-variant font-label text-label-md">
+              <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+              <span>Open to Backend Developer Internships</span>
+            </span>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                Muhammad Noval Rafief
+              </h1>
+              <p class="font-headline text-headline-md text-accent">
+                Backend &amp; Software Engineer
+              </p>
+            </div>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Information Systems student at Universitas Lampung with hands-on experience building web applications using Laravel, PHP, and Golang, backed by a solid foundation in computer networking and Linux server configuration. Focused on clean API architecture, strong programming logic, and collaborative problem solving.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <!-- Secondary Download CV CTA -->
+              <a href="/cv/download" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg shadow-sm hover:bg-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+                <span>Download CV</span>
+              </a>
+
+              <!-- Social Icon Links -->
+              <div class="flex items-center gap-gutter-sm">
+                <a href="https://github.com/Mozrix" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile (Mozrix)" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-accent hover:border-accent hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path>
+                  </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/noval-rafief/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-accent hover:border-accent hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Developer Profile Card -->
+          <div class="lg:col-span-4 lg:col-start-9 flex flex-col gap-gutter-lg">
+            <div class="bg-card border border-card-border rounded-card p-6 shadow-sm relative overflow-hidden flex flex-col gap-gutter-md">
+              <!-- Static Profile Photo (Place your photo at web/assets/profile.jpg) -->
+              <div class="relative w-full max-w-[300px] mx-auto rounded-lg bg-card-subtle border border-card-border overflow-hidden flex items-center justify-center">
+                <img src="/assets/profile.jpg" alt="Muhammad Noval Rafief" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" class="w-full h-auto block">
+                <div class="hidden flex flex-col items-center justify-center gap-gutter-xs text-center p-4">
+                  <div class="w-16 h-16 rounded-full bg-primary text-on-primary font-headline text-headline-md flex items-center justify-center">
+                    MNR
+                  </div>
+                  <p class="font-label text-label-lg text-on-card">Muhammad Noval Rafief</p>
+                  <p class="font-mono text-mono-sm text-on-card-variant">github.com/Mozrix</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-sm pt-1">
+                <div class="p-3 rounded bg-card-subtle border border-card-border">
+                  <p class="font-mono text-mono-sm text-card-accent">BASE</p>
+                  <p class="font-label text-label-lg text-on-card mt-0.5">Bogor / Lampung</p>
+                </div>
+                <div class="p-3 rounded bg-card-subtle border border-card-border">
+                  <p class="font-mono text-mono-sm text-card-accent">GPA</p>
+                  <p class="font-label text-label-lg text-on-card mt-0.5 tabular-nums">3.32 / 4.00</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. EDUCATION SECTION -->
+      <section id="education" class="bg-surface-container-low py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-on-surface">Education</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Academic background in software engineering, database systems, and computer networking.</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-lg">
+            <article class="bg-card border border-card-border rounded-card p-6 md:p-8 shadow-sm flex flex-col md:flex-row md:items-start justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md flex-1">
+                <header class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-card-accent text-title-lg" aria-hidden="true">school</span>
+                    <h3 class="font-headline text-title-lg text-on-card">Bachelor of Information Systems</h3>
+                  </div>
+                  <p class="font-body text-title-md text-on-card-variant">Universitas Lampung (Unila)</p>
+                </header>
+
+                <p class="font-body text-body-md text-on-card-variant max-w-prose">
+                  Current GPA: 3.32 / 4.00. Focusing on backend web architecture, relational database design, object-oriented programming, and Linux network administration.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">Backend Development</span>
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">Database Systems</span>
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">Computer Networking</span>
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">Software Engineering</span>
+                </div>
+              </div>
+
+              <div class="shrink-0">
+                <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-card-subtle border border-card-border text-card-accent font-mono text-mono-sm tabular-nums">
+                  2024 — Present
+                </span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. EXPERIENCE & ORGANIZATION SECTION -->
+      <section id="experience" class="bg-surface py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-on-surface">Experience &amp; Organization</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Hands-on infrastructure operations, network engineering, and student leadership.</p>
+          </div>
+
+          <div class="relative pl-6 md:pl-8 border-l-2 border-accent flex flex-col gap-gutter-xl">
+
+            <!-- Work Experience -->
+            <article class="relative">
+              <span class="absolute -left-8 md:-left-10 top-1.5 w-3.5 h-3.5 rounded-full bg-accent ring-4 ring-surface" aria-hidden="true"></span>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+                  <div>
+                    <h3 class="font-headline text-title-lg text-on-surface">IT Support Intern</h3>
+                    <p class="font-body text-title-md text-accent">LSPR Institute of Communication and Business</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">January — March 2023</span>
+                </div>
+                <ul class="list-disc pl-5 flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-variant max-w-prose">
+                  <li>Managed and maintained the computer network infrastructure across the office building.</li>
+                  <li>Monitored live network activity during working hours to ensure stable connectivity across departments.</li>
+                  <li>Mapped connection routes for wireless access points and employee workstations in a newly commissioned building.</li>
+                  <li>Crimped and terminated RJ45 structured cabling for physical network installations and troubleshot employee work devices.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Organization -->
+            <article class="relative">
+              <span class="absolute -left-8 md:-left-10 top-1.5 w-3.5 h-3.5 rounded-full bg-surface border-2 border-accent ring-4 ring-surface" aria-hidden="true"></span>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+                  <div>
+                    <h3 class="font-headline text-title-lg text-on-surface">Internal Division &amp; Event Chair of Forum Wisuda</h3>
+                    <p class="font-body text-title-md text-accent">HIMAKOM (Computer Science Student Association — Unila)</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Organization</span>
+                </div>
+                <ul class="list-disc pl-5 flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-variant max-w-prose">
+                  <li>Served as Event Chair of <em>Forum Wisuda</em>, a flagship work program welcoming Computer Science graduates with a celebratory graduation procession.</li>
+                  <li>Led the organizing committee in end-to-end event planning, cross-division coordination, and on-site execution.</li>
+                </ul>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROJECT SECTION (Connected to GitHub API via HTMX) -->
+      <section id="project" class="bg-surface-container-low py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface">Projects</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Featured engineering builds and live GitHub repositories with language weight metrics.</p>
+            </div>
+
+            <!-- Interactive Filter Pill Tabs (Powered by HTMX) -->
+            <div role="tablist" aria-label="Filter projects by stack" class="flex flex-wrap items-center gap-gutter-sm">
+              <button role="tab" type="button" aria-selected="true"
+                hx-get="/projects?tag=all" hx-target="#project-grid" hx-swap="innerHTML"
+                onclick="setActiveTab(this)"
+                class="project-tab px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                All
+              </button>
+              <button role="tab" type="button" aria-selected="false"
+                hx-get="/projects?tag=go" hx-target="#project-grid" hx-swap="innerHTML"
+                onclick="setActiveTab(this)"
+                class="project-tab px-4 py-2 rounded bg-surface text-on-surface-variant border border-outline-variant hover:border-accent hover:text-accent font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                Go
+              </button>
+              <button role="tab" type="button" aria-selected="false"
+                hx-get="/projects?tag=php" hx-target="#project-grid" hx-swap="innerHTML"
+                onclick="setActiveTab(this)"
+                class="project-tab px-4 py-2 rounded bg-surface text-on-surface-variant border border-outline-variant hover:border-accent hover:text-accent font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                PHP &amp; Laravel
+              </button>
+              <button role="tab" type="button" aria-selected="false"
+                hx-get="/projects?tag=kotlin" hx-target="#project-grid" hx-swap="innerHTML"
+                onclick="setActiveTab(this)"
+                class="project-tab px-4 py-2 rounded bg-surface text-on-surface-variant border border-outline-variant hover:border-accent hover:text-accent font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                Kotlin / Android
+              </button>
+            </div>
+          </div>
+
+          <!-- Project Card Grid (Auto-fetches GitHub API on load; renders CV projects immediately as SSR fallback) -->
+          <div id="project-grid" hx-get="/projects?tag=all" hx-trigger="load" hx-swap="innerHTML" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Project 1: System Agency -->
+            <article class="bg-card border border-card-border rounded-card p-6 shadow-sm hover:border-card-accent/50 hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <p class="font-mono text-mono-sm text-card-accent">Full-Stack Web Platform</p>
+                  <h3 class="font-headline text-title-lg text-on-card">System Agency — Brand &amp; KOL Platform</h3>
+                </header>
+                <p class="font-body text-body-md text-on-card-variant">
+                  Full-stack web app connecting brands with KOLs, featuring job listings, CV-upload applications, content scripts, and a layered REST API with GORM auto-migration.
+                </p>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">Go (Gin)</span>
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">GORM</span>
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">MySQL</span>
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">React 19</span>
+                </div>
+              </div>
+              <footer class="pt-4 border-t border-card-border flex flex-col gap-3">
+                <!-- Language Weight Bar -->
+                <div>
+                  <div class="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div style="width: 54%; background-color: #00ADD8;" title="Go: 54%"></div>
+                    <div style="width: 38%; background-color: #f1e05a;" title="JavaScript/React: 38%"></div>
+                    <div style="width: 8%; background-color: #563d7c;" title="CSS: 8%"></div>
+                  </div>
+                  <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-on-card-variant font-mono">
+                    <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#00ADD8]"></span>Go 54%</span>
+                    <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#f1e05a]"></span>JS 38%</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <button type="button" onclick="openProjectModal('System Agency — Brand & KOL Agency Platform', 'Go (Gin) · GORM · MySQL · React 19 + Vite', 'Developed a REST API with a layered architecture (routes, controllers, services, repository) and GORM auto-migration, consumed by a React 19 + Vite frontend supporting job listings, CV uploads, and content scripts.')" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-card-accent hover:underline">
+                    <span>Architecture Details</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </button>
+                  <a href="https://github.com/Mozrix" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" class="p-1.5 rounded text-on-card-variant hover:text-card-accent">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                  </a>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Project 2: Jelajah.IND -->
+            <article class="bg-card border border-card-border rounded-card p-6 shadow-sm hover:border-card-accent/50 hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <p class="font-mono text-mono-sm text-card-accent">Native Android Marketplace</p>
+                  <h3 class="font-headline text-title-lg text-on-card">Jelajah.IND — Open Trip Marketplace</h3>
+                </header>
+                <p class="font-body text-body-md text-on-card-variant">
+                  Native Android application connecting solo travelers with local trip providers, featuring real-time seat quota tracking and separate traveler/provider flows.
+                </p>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">Kotlin</span>
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">Android Studio</span>
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">Firebase</span>
+                </div>
+              </div>
+              <footer class="pt-4 border-t border-card-border flex flex-col gap-3">
+                <div>
+                  <div class="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div style="width: 92%; background-color: #A97BFF;" title="Kotlin: 92%"></div>
+                    <div style="width: 8%; background-color: #0060ac;" title="XML: 8%"></div>
+                  </div>
+                  <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-on-card-variant font-mono">
+                    <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#A97BFF]"></span>Kotlin 92%</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <button type="button" onclick="openProjectModal('Jelajah.IND — Open Trip Marketplace', 'Kotlin · Android Studio · Firebase Auth & Firestore', 'Built a native Android application integrating Firebase Authentication, Cloud Firestore, and Cloud Storage with real-time seat quota synchronization and dedicated role flows for travelers and trip providers.')" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-card-accent hover:underline">
+                    <span>Architecture Details</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </button>
+                  <a href="https://github.com/Mozrix" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" class="p-1.5 rounded text-on-card-variant hover:text-card-accent">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                  </a>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Project 3: Fooder -->
+            <article class="bg-card border border-card-border rounded-card p-6 shadow-sm hover:border-card-accent/50 hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <p class="font-mono text-mono-sm text-card-accent">Multi-Role Web System</p>
+                  <h3 class="font-headline text-title-lg text-on-card">Fooder — Web Food Ordering System</h3>
+                </header>
+                <p class="font-body text-body-md text-on-card-variant">
+                  Multi-role food ordering platform (Guest, Customer, Seller, Admin) with structured MVC controllers, database migrations, and store inventory/order management.
+                </p>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">Laravel</span>
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">PHP</span>
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">MySQL</span>
+                  <span class="px-2.5 py-1 rounded-sm bg-card-subtle border border-card-border font-mono text-mono-sm text-on-card-variant">Blade</span>
+                </div>
+              </div>
+              <footer class="pt-4 border-t border-card-border flex flex-col gap-3">
+                <div>
+                  <div class="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div style="width: 66%; background-color: #4F5D95;" title="PHP: 66%"></div>
+                    <div style="width: 24%; background-color: #f7523f;" title="Blade: 24%"></div>
+                    <div style="width: 10%; background-color: #f1e05a;" title="JavaScript: 10%"></div>
+                  </div>
+                  <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-on-card-variant font-mono">
+                    <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#4F5D95]"></span>PHP 66%</span>
+                    <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#f7523f]"></span>Blade 24%</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <button type="button" onclick="openProjectModal('Fooder — Web-Based Food Ordering System', 'Laravel · PHP · MySQL · Blade', 'Structured controllers and relational database migrations across four user roles (Guest, Customer, Seller, Admin), owning the Seller module covering store catalog, stock tracking, and incoming order fulfillment.')" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-card-accent hover:underline">
+                    <span>Architecture Details</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </button>
+                  <a href="https://github.com/Mozrix" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" class="p-1.5 rounded text-on-card-variant hover:text-card-accent">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                  </a>
+                </div>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SKILLS SECTION -->
+      <section id="skills" class="bg-surface py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-on-surface">Key Skills</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Programming languages, backend frameworks, Linux networking, and engineering collaboration.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Category 1: Programming & Web -->
+            <div class="bg-card border border-card-border rounded-card p-6 shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-card-accent text-title-lg" aria-hidden="true">terminal</span>
+                <h3 class="font-headline text-title-md text-on-card">Programming &amp; Web Stack</h3>
+              </div>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">Golang</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">PHP</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">Laravel</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">JavaScript</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">HTML &amp; CSS</span>
+              </div>
+            </div>
+
+            <!-- Category 2: Networking & Linux Server -->
+            <div class="bg-card border border-card-border rounded-card p-6 shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-card-accent text-title-lg" aria-hidden="true">lan</span>
+                <h3 class="font-headline text-title-md text-on-card">Networking &amp; Linux Infrastructure</h3>
+              </div>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">Network Topology Design</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">VoIP Server Config (Linux)</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">Network Troubleshooting</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">Network Cabling (RJ45)</span>
+              </div>
+            </div>
+
+            <!-- Category 3: Databases & Mobile -->
+            <div class="bg-card border border-card-border rounded-card p-6 shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-card-accent text-title-lg" aria-hidden="true">database</span>
+                <h3 class="font-headline text-title-md text-on-card">Databases &amp; App Ecosystem</h3>
+              </div>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">MySQL</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">GORM</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">Firebase / Firestore</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">Kotlin / Android Studio</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">Git &amp; Docker</span>
+              </div>
+            </div>
+
+            <!-- Category 4: Engineering Mindset -->
+            <div class="bg-card border border-card-border rounded-card p-6 shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-card-accent text-title-lg" aria-hidden="true">groups</span>
+                <h3 class="font-headline text-title-md text-on-card">Professional &amp; Analytical</h3>
+              </div>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">Problem Solving</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">Critical Thinking</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">Teamwork</span>
+                <span class="px-3 py-1.5 rounded bg-card-subtle border border-card-border font-mono text-mono-md text-on-card">Time Management</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SEND MAIL (CONTACT) SECTION -->
+      <section id="contact" class="bg-surface-container-low py-section-sm md:py-section-lg">
+        <div class="max-w-6xl mx-auto px-gutter-lg md:px-gutter-xl">
+          <div class="bg-card border border-card-border rounded-card p-6 md:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Side: Invitation Message + Copyable Direct Email Card -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-card-accent uppercase">Send Mail</span>
+                <h2 class="font-headline text-headline-md text-on-card text-balance">
+                  Let&#39;s Build Something Together
+                </h2>
+                <p class="font-body text-body-md text-on-card-variant text-pretty">
+                  Looking for a Backend Developer Intern or collaborating on a Go/Laravel web project? Send a message directly or copy my email below.
+                </p>
+              </div>
+
+              <!-- Clickable / Copyable Direct Email Card -->
+              <div role="button" tabindex="0" onclick="copyEmail()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();copyEmail();}" class="bg-card-subtle border border-card-border rounded-card p-4 hover:border-card-accent transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md cursor-pointer">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-card-accent text-headline-md" aria-hidden="true">mail</span>
+                  <div>
+                    <p class="font-label text-label-md text-on-card-variant">Direct Email (Click to copy)</p>
+                    <p id="direct-email-text" class="font-mono text-mono-md text-on-card">novalrafief16@gmail.com</p>
+                  </div>
+                </div>
+                <span id="copy-icon" class="material-symbols-outlined text-card-accent text-title-lg" aria-hidden="true">content_copy</span>
+              </div>
+              <p id="copy-feedback" class="hidden font-label text-label-md text-card-accent" role="status">
+                Email address copied to clipboard.
+              </p>
+            </div>
+
+            <!-- Right Side: HTMX Contact Form -->
+            <form id="contact-form" hx-post="/contact" hx-target="#contact-feedback" hx-swap="outerHTML" hx-disabled-elt="find button" hx-on::after-request="if (event.detail.xhr.status === 200) this.reset()" action="/contact" method="post" class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <div id="contact-feedback" aria-live="polite"></div>
+
+              <!-- Honeypot field for bot protection -->
+              <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off">
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-sm w-full">
+                  <span class="font-label text-label-lg text-on-card">Nama</span>
+                  <input type="text" name="name" required placeholder="Masukkan nama Anda" class="w-full px-3.5 py-2.5 rounded bg-card border border-card-border text-body-md text-on-card placeholder:text-on-card-variant/60 focus:border-card-accent focus:ring-2 focus:ring-card-accent/20 focus:outline-none transition-colors duration-state-change">
+                </label>
+
+                <label class="flex flex-col gap-gutter-sm w-full">
+                  <span class="font-label text-label-lg text-on-card">Email</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-on-card-variant absolute left-3.5 text-title-md pointer-events-none" aria-hidden="true">mail</span>
+                    <input type="email" name="email" required placeholder="nama@perusahaan.com" inputmode="email" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-card border border-card-border text-body-md text-on-card placeholder:text-on-card-variant/60 focus:border-card-accent focus:ring-2 focus:ring-card-accent/20 focus:outline-none transition-colors duration-state-change">
+                  </div>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-sm w-full">
+                <span class="font-label text-label-lg text-on-card">Subjek</span>
+                <input type="text" name="subject" required placeholder="Peluang Backend Intern atau diskusi proyek" class="w-full px-3.5 py-2.5 rounded bg-card border border-card-border text-body-md text-on-card placeholder:text-on-card-variant/60 focus:border-card-accent focus:ring-2 focus:ring-card-accent/20 focus:outline-none transition-colors duration-state-change">
+              </label>
+
+              <label class="flex flex-col gap-gutter-sm w-full">
+                <span class="font-label text-label-lg text-on-card">Pesan</span>
+                <textarea name="message" rows="4" required placeholder="Ceritakan kebutuhan sistem atau tim Anda..." class="w-full px-3.5 py-2.5 rounded bg-card border border-card-border text-body-md text-on-card placeholder:text-on-card-variant/60 focus:border-card-accent focus:ring-2 focus:ring-card-accent/20 focus:outline-none transition-colors duration-state-change resize-y"></textarea>
+              </label>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-secondary text-on-secondary font-label text-label-lg shadow-sm hover:bg-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary transition-colors duration-state-change ease-state-change disabled:cursor-not-allowed disabled:opacity-70">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                <span>Kirim Pesan</span>
+              </button>
+            </form>
+
+          </div>
+        </div>
+      </section>
+{{end}}

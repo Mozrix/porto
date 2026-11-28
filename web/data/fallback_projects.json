@@ -1,0 +1,89 @@
+[
+  {
+    "name": "phygo-tourism-platform",
+    "description": "Multi-role nature exploration & integrated ticketing platform using Go (gotx), HTMX, templ, and OpenStreetMap/QGIS spatial sub-point mapping.",
+    "url": "https://github.com/Mozrix/phygo-tourism-platform",
+    "homepage_url": "",
+    "topics": ["go", "htmx", "templ", "web", "gis", "openstreetmap"],
+    "languages": [
+      { "name": "Go", "color": "#00ADD8", "bytes": 68400, "percentage": 68.4 },
+      { "name": "HTML", "color": "#e34c26", "bytes": 21600, "percentage": 21.6 },
+      { "name": "CSS", "color": "#563d7c", "bytes": 6200, "percentage": 6.2 },
+      { "name": "JavaScript", "color": "#f1e05a", "bytes": 3800, "percentage": 3.8 }
+    ],
+    "stars": 14,
+    "updated_at": "2026-04-12T10:00:00Z"
+  },
+  {
+    "name": "highland-cocoa-suitability-dss",
+    "description": "Dynamic WebGIS Decision Support System across 15 districts in Kabupaten Lampung Barat processing DEMNAS elevation/slope rasters and CHIRPS/NASA POWER precipitation datasets.",
+    "url": "https://github.com/Mozrix/highland-cocoa-suitability-dss",
+    "homepage_url": "",
+    "topics": ["python", "gis", "webgis", "postgis", "leaflet", "demnas"],
+    "languages": [
+      { "name": "Python", "color": "#3572A5", "bytes": 58200, "percentage": 58.2 },
+      { "name": "JavaScript", "color": "#f1e05a", "bytes": 24500, "percentage": 24.5 },
+      { "name": "HTML", "color": "#e34c26", "bytes": 11300, "percentage": 11.3 },
+      { "name": "PLpgSQL", "color": "#336790", "bytes": 6000, "percentage": 6.0 }
+    ],
+    "stars": 11,
+    "updated_at": "2026-03-28T08:30:00Z"
+  },
+  {
+    "name": "fooder-go-backend",
+    "description": "Golang REST service with Bcrypt authentication and clean layered architecture powering the Fooder Android Jetpack Compose application.",
+    "url": "https://github.com/Mozrix/fooder-go-backend",
+    "homepage_url": "",
+    "topics": ["go", "rest-api", "postgresql", "kotlin", "backend"],
+    "languages": [
+      { "name": "Go", "color": "#00ADD8", "bytes": 84500, "percentage": 84.5 },
+      { "name": "SQL", "color": "#e38c00", "bytes": 11000, "percentage": 11.0 },
+      { "name": "Dockerfile", "color": "#384d54", "bytes": 4500, "percentage": 4.5 }
+    ],
+    "stars": 9,
+    "updated_at": "2026-02-19T14:15:00Z"
+  },
+  {
+    "name": "jelajah-ind-historistok",
+    "description": "Tourism & merchant platform featuring concurrency-safe inventory deduction (HistoriStok) in Laravel and PostgreSQL.",
+    "url": "https://github.com/Mozrix/jelajah-ind-historistok",
+    "homepage_url": "",
+    "topics": ["web", "laravel", "postgresql", "php", "concurrency"],
+    "languages": [
+      { "name": "PHP", "color": "#4F5D95", "bytes": 64000, "percentage": 64.0 },
+      { "name": "Blade", "color": "#f7523f", "bytes": 21000, "percentage": 21.0 },
+      { "name": "JavaScript", "color": "#f1e05a", "bytes": 10000, "percentage": 10.0 },
+      { "name": "CSS", "color": "#563d7c", "bytes": 5000, "percentage": 5.0 }
+    ],
+    "stars": 8,
+    "updated_at": "2026-01-30T09:00:00Z"
+  },
+  {
+    "name": "pyhanko-pki-signer",
+    "description": "Document integrity and PKI X.509 digital signature verification pipeline built with Python and pyHanko.",
+    "url": "https://github.com/Mozrix/pyhanko-pki-signer",
+    "homepage_url": "",
+    "topics": ["python", "pki", "security", "cryptography"],
+    "languages": [
+      { "name": "Python", "color": "#3572A5", "bytes": 79000, "percentage": 79.0 },
+      { "name": "HTML", "color": "#e34c26", "bytes": 14000, "percentage": 14.0 },
+      { "name": "Shell", "color": "#89e051", "bytes": 7000, "percentage": 7.0 }
+    ],
+    "stars": 7,
+    "updated_at": "2025-12-18T11:20:00Z"
+  },
+  {
+    "name": "mozrix-portfolio",
+    "description": "Single-binary personal developer portfolio built with Go standard library net/http, html/template, embed.FS, HTMX v2, and Tailwind CSS.",
+    "url": "https://github.com/Mozrix/mozrix-portfolio",
+    "homepage_url": "",
+    "topics": ["go", "htmx", "web", "tailwindcss"],
+    "languages": [
+      { "name": "Go", "color": "#00ADD8", "bytes": 62000, "percentage": 62.0 },
+      { "name": "HTML", "color": "#e34c26", "bytes": 33000, "percentage": 33.0 },
+      { "name": "Dockerfile", "color": "#384d54", "bytes": 5000, "percentage": 5.0 }
+    ],
+    "stars": 6,
+    "updated_at": "2026-05-01T12:00:00Z"
+  }
+]

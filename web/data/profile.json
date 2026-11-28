@@ -1,0 +1,103 @@
+{
+  "full_name": "Muhammad Noval Rafief",
+  "brand": "Mozrix",
+  "primary_role": "Software & Data Engineer",
+  "location": "Bandar Lampung, Indonesia",
+  "github_username": "Mozrix",
+  "github_url": "https://github.com/Mozrix",
+  "email": "noval@mozrix.dev",
+  "availability_status": "Open to Software & Data Engineering Opportunities",
+  "bio_summary": "S1 Information Systems student at Universitas Lampung (FMIPA) focused on building resilient backend systems, spatial WebGIS decision support tools, and scalable data pipelines using Go, Python, Java, Kotlin, and PostgreSQL/PostGIS.",
+  "system_metrics": [
+    {
+      "label": "Core Stack",
+      "value": "Go 1.23+ · Python · PostgreSQL/PostGIS"
+    },
+    {
+      "label": "Architecture",
+      "value": "Clean SOLID · Single-Binary · HTMX"
+    },
+    {
+      "label": "Spatial GIS",
+      "value": "QGIS · Leaflet · DEMNAS · CHIRPS"
+    },
+    {
+      "label": "Security & Ops",
+      "value": "Docker · Linux VPS · Cloudflare WAF · PKI"
+    }
+  ],
+  "education": [
+    {
+      "degree": "S1 Sistem Informasi",
+      "institution": "Universitas Lampung (FMIPA)",
+      "period": "2024 – Present",
+      "location": "Bandar Lampung, Indonesia",
+      "coursework": [
+        "Analisis & Perancangan Sistem Informasi (APSI)",
+        "Rekayasa Perangkat Lunak (RPL)",
+        "Pemrograman Berorientasi Objek (PBO)",
+        "Cloud Computing",
+        "Data Mining",
+        "Visualisasi Data",
+        "Sistem Informasi Geografis (SIG)",
+        "Keamanan Jaringan"
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "role": "Lead Full-Stack Developer",
+      "title": "PHYGO Tourism Platform",
+      "period": "2026",
+      "stack": ["Go (gotx)", "HTMX", "templ", "OpenStreetMap", "QGIS"],
+      "summary": "Architected a multi-role (admin, public, tenant, venue) nature exploration & integrated ticketing platform using Go (gotx), HTMX, templ, and OpenStreetMap/QGIS spatial sub-point mapping.",
+      "highlights": [
+        "Designed multi-tenant RBAC workflows across admin, public visitor, tenant, and venue roles.",
+        "Built hypermedia-driven UI interactions with Go templ and HTMX for low-latency booking and exploration.",
+        "Integrated OpenStreetMap and QGIS spatial sub-point mapping for trailhead and attraction discovery."
+      ]
+    },
+    {
+      "role": "Spatial Data & WebGIS Researcher",
+      "title": "Highland Cocoa Suitability DSS",
+      "period": "2026",
+      "stack": ["Python", "PostGIS", "Leaflet", "DEMNAS", "CHIRPS", "NASA POWER"],
+      "summary": "Engineered a dynamic WebGIS Decision Support System across 15 districts in Kabupaten Lampung Barat processing DEMNAS elevation/slope rasters and CHIRPS/NASA POWER precipitation datasets.",
+      "highlights": [
+        "Automated terrain and agro-climatic raster processing pipelines from DEMNAS elevation/slope and CHIRPS/NASA POWER precipitation series.",
+        "Modeled multi-criteria land suitability scoring across 15 administrative districts in Kabupaten Lampung Barat.",
+        "Delivered an interactive WebGIS dashboard enabling spatial filtering and district-level suitability inspection."
+      ]
+    },
+    {
+      "role": "Backend & Mobile Engineer",
+      "title": "JELAJAH.IND & Fooder",
+      "period": "2026",
+      "stack": ["Go", "Laravel", "PostgreSQL", "Jetpack Compose", "Kotlin", "Bcrypt"],
+      "summary": "Built concurrency-safe inventory deduction systems (HistoriStok) in Laravel/PostgreSQL and cross-platform Android Jetpack Compose + Golang REST services with Bcrypt authentication.",
+      "highlights": [
+        "Implemented transactional, concurrency-safe inventory deduction and audit ledger (HistoriStok) in Laravel and PostgreSQL.",
+        "Engineered Golang REST API microservices with Bcrypt password hashing and token-secured endpoints.",
+        "Developed modern Android client interfaces using Kotlin and Jetpack Compose connected to Go backend services."
+      ]
+    }
+  ],
+  "skill_categories": [
+    {
+      "name": "Languages",
+      "items": ["Go", "Python", "Java", "Kotlin", "PHP", "SQL", "JavaScript"]
+    },
+    {
+      "name": "Backend & Web",
+      "items": ["Go net/http", "HTMX", "Laravel", "Flask", "REST & GraphQL APIs", "Tailwind CSS"]
+    },
+    {
+      "name": "Data & Spatial GIS",
+      "items": ["PostgreSQL/PostGIS", "MySQL", "Pandas", "QGIS", "Leaflet", "DEMNAS", "CHIRPS"]
+    },
+    {
+      "name": "DevOps & Security",
+      "items": ["Docker", "Linux VPS", "Cloudflare WAF", "OpenStack (DevStack)", "PKI/Digital Signatures (pyHanko)", "Git"]
+    }
+  ]
+}

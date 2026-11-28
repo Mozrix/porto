@@ -1,0 +1,299 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Noval Rafief — Backend &amp; Software Engineer</title>
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#004D98',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#003264',
+            'on-primary-container': '#D6E3FF',
+            'secondary': '#A50044',
+            'on-secondary': '#FFFFFF',
+            'secondary-container': '#7A0032',
+            'on-secondary-container': '#FFFFFF',
+            'surface': '#004D98',
+            'surface-container-low': '#003E7A',
+            'surface-container': '#003264',
+            'surface-container-high': '#1A60A6',
+            'on-surface': '#FFFFFF',
+            'on-surface-variant': '#D6E3FF',
+            'card': '#FFFFFF',
+            'on-card': '#0F172A',
+            'on-card-variant': '#475569',
+            'card-border': '#E2E8F0',
+            'card-subtle': '#F8FAFC',
+            'card-accent': '#004D98',
+            'outline': '#8FB3D9',
+            'outline-variant': '#1E66AD',
+            'accent': '#A9C7FF',
+            'on-accent': '#001B3D',
+            'success': '#4ADE80',
+            'on-success': '#052E16',
+            'error': '#FCA5A5',
+            'on-error': '#450A0A',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '8px',
+            'lg': '12px',
+            'card': '18px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section-sm': '48px',
+            'section-lg': '80px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['46px', { lineHeight: '54px', letterSpacing: '-0.025em', fontWeight: '800' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0em', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body id="top" class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- STICKY TOP NAVIGATION BAR -->
+    <header id="sticky-navbar" class="sticky top-0 z-40 w-full bg-surface/85 backdrop-blur-md border-b border-outline-variant transition-shadow duration-state-change">
+      <div class="max-w-6xl mx-auto px-gutter-lg md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Left: Morphing / Floating "Unduh CV" Primary CTA -->
+        <div class="flex items-center gap-gutter-md">
+          <a id="nav-cv-btn" href="/cv/download" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg shadow-sm hover:bg-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary transition-all duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span>Unduh CV</span>
+          </a>
+          <span id="nav-scrolled-tag" class="hidden sm:inline-flex items-center font-mono text-mono-sm text-on-surface-variant opacity-0 -translate-x-2 transition-all duration-surface-enter pointer-events-none">
+            M. Noval Rafief · Backend Dev
+          </span>
+        </div>
+
+        <!-- Right: Horizontal Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#about" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">About Me</a>
+          <a href="#education" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">Education</a>
+          <a href="#experience" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">Experience</a>
+          <a href="#project" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">Project</a>
+          <a href="#skills" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">Skills</a>
+          <a href="#contact" class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-secondary-container transition-colors duration-state-change">
+            <span>Send Mail</span>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:border-accent hover:text-accent transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-outline-variant bg-surface px-gutter-lg py-gutter-md">
+        <nav class="flex flex-col gap-gutter-sm" aria-label="Mobile navigation">
+          <a href="#about" onclick="toggleMobileMenu()" class="py-2 font-label text-label-lg text-on-surface-variant hover:text-accent">About Me</a>
+          <a href="#education" onclick="toggleMobileMenu()" class="py-2 font-label text-label-lg text-on-surface-variant hover:text-accent">Education</a>
+          <a href="#experience" onclick="toggleMobileMenu()" class="py-2 font-label text-label-lg text-on-surface-variant hover:text-accent">Experience</a>
+          <a href="#project" onclick="toggleMobileMenu()" class="py-2 font-label text-label-lg text-on-surface-variant hover:text-accent">Project</a>
+          <a href="#skills" onclick="toggleMobileMenu()" class="py-2 font-label text-label-lg text-on-surface-variant hover:text-accent">Skills</a>
+          <a href="#contact" onclick="toggleMobileMenu()" class="mt-2 inline-flex items-center justify-center px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg">Send Mail</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      {{template "content" .}}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface border-t border-outline-variant py-gutter-lg">
+      <div class="max-w-6xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-md text-on-surface-variant">
+          © {{.Year}} Muhammad Noval Rafief. Built with Go &amp; HTMX.
+        </p>
+        <a href="#top" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-accent hover:underline">
+          <span>Back to Top</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Project Details Modal -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 bg-on-accent/60 backdrop-blur-sm flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-card border border-card-border rounded-card max-w-lg w-full p-6 shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <p id="modal-category" class="font-mono text-mono-sm text-card-accent"></p>
+          <h3 id="modal-title" class="font-headline text-headline-md text-on-card mt-1"></h3>
+        </div>
+        <button type="button" onclick="closeProjectModal()" aria-label="Close modal" class="p-1.5 rounded border border-card-border text-on-card-variant hover:text-card-accent hover:border-card-accent">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="modal-desc" class="font-body text-body-md text-on-card-variant"></p>
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-secondary-container transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Smooth morphing state for "Unduh CV" when scrolling past #about
+    (function () {
+      const aboutSection = document.getElementById('about');
+      const navCvBtn = document.getElementById('nav-cv-btn');
+      const scrolledTag = document.getElementById('nav-scrolled-tag');
+      const navbar = document.getElementById('sticky-navbar');
+
+      if ('IntersectionObserver' in window && aboutSection && navCvBtn) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) {
+                navCvBtn.classList.remove('rounded', 'px-4');
+                navCvBtn.classList.add('rounded-full', 'px-5', 'shadow-md');
+                navbar.classList.add('shadow-sm');
+                if (scrolledTag) {
+                  scrolledTag.classList.remove('opacity-0', '-translate-x-2');
+                  scrolledTag.classList.add('opacity-100', 'translate-x-0');
+                }
+              } else {
+                navCvBtn.classList.remove('rounded-full', 'px-5', 'shadow-md');
+                navCvBtn.classList.add('rounded', 'px-4');
+                navbar.classList.remove('shadow-sm');
+                if (scrolledTag) {
+                  scrolledTag.classList.add('opacity-0', '-translate-x-2');
+                  scrolledTag.classList.remove('opacity-100', 'translate-x-0');
+                }
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        observer.observe(aboutSection);
+      }
+    })();
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-toggle');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      btn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    function setActiveTab(clickedTab) {
+      const tabs = document.querySelectorAll('.project-tab');
+      tabs.forEach((tab) => {
+        const isSelected = tab === clickedTab;
+        tab.setAttribute('aria-selected', String(isSelected));
+        if (isSelected) {
+          tab.classList.remove('bg-surface', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          tab.classList.add('bg-secondary', 'text-on-secondary');
+        } else {
+          tab.classList.remove('bg-secondary', 'text-on-secondary');
+          tab.classList.add('bg-surface', 'text-on-surface-variant', 'border', 'border-outline-variant');
+        }
+      });
+    }
+
+    function openProjectModal(title, category, desc) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-category').textContent = category;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('project-modal').classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+    }
+
+    function copyEmail() {
+      const email = document.getElementById('direct-email-text').textContent.trim();
+      const feedback = document.getElementById('copy-feedback');
+      const icon = document.getElementById('copy-icon');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      }
+      icon.textContent = 'check';
+      feedback.classList.remove('hidden');
+      setTimeout(() => {
+        icon.textContent = 'content_copy';
+        feedback.classList.add('hidden');
+      }, 2500);
+    }
+
+    document.addEventListener('htmx:beforeSwap', function (event) {
+      var status = event.detail.xhr.status;
+      if ([400, 422, 429, 500, 502, 503].indexOf(status) !== -1) {
+        event.detail.shouldSwap = true;
+        event.detail.isError = false;
+      }
+    });
+  </script>
+</body>
+</html>
+{{end}}
